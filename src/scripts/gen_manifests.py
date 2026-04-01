@@ -1,95 +1,47 @@
 import os
 import json
-import librosa
-# import torch
 from faster_whisper import WhisperModel
 
-# --- CONFIGURARE ---
-ROOT_PROCESSED = "src/data/processed"
+# 1. Configurare
+# Folosim path-uri relative la rădăcina proiectului pentru consistență
+audio_dir = "src/data/processed/v2" 
+manifest_output_dir = "src/data/manifests/individual"
+manifest_filename = "v2_manifest.jsonl" # Am pus extensia .jsonl pentru VS Code
 
-def genereaza_manifeste_faster_cuda(root_dir):
-    # Verificăm dacă CUDA este disponibil pentru MX350
-    # device = "cuda" if torch.cuda.is_available() else "cpu"
-    # Pe GPU folosim float16 pentru viteză, pe CPU forțăm int8 sau float32
-    # compute_type = "float16" if device == "cuda" else "int8"
-    
-    # print(f"🚀 Inițiasssslizez Faster-Whisper pe: {device.upper()} (Model: tiny)")
-    
-    # Inițializăm modelul
-    # MX350 are 2GB VRAM, deci 'tiny' sau 'base' sunt ideale
-    model = WhisperModel(
-        "tiny", 
-        device="cuda", 
-        compute_type="float16",
-        device_index=1 # Folosește prima placă NVIDIA detectată
-    )
-    
-    subfoldere = [f for f in os.listdir(root_dir) if os.path.isdir(os.path.join(root_dir, f))]
-    
-    if not subfoldere:
-        print(f"⚠️ Nu am gasit subfoldere in {root_dir}")
-        return
+# Ne asigurăm că folderul de destinație există
+if not os.path.exists(manifest_output_dir):
+    os.makedirs(manifest_output_dir)
+    print(f"📁 Creat folderul: {manifest_output_dir}")
 
-    for folder in subfoldere:
-        cale_folder = os.path.join(root_dir, folder)
-        cale_manifest = os.path.join(root_dir, f"{folder}_manifest.jsonl")
+model = WhisperModel("large-v3", device="cuda", compute_type="float16")
+manifest_entries = []
+
+# 2. Procesare în buclă
+if not os.path.exists(audio_dir):
+    print(f"❌ Eroare: Folderul {audio_dir} nu a fost găsit!")
+else:
+    files = [f for f in os.listdir(audio_dir) if f.endswith(".wav")]
+    files.sort()
+
+    print(f"🚀 Procesare {len(files)} fișiere din {audio_dir} pe GPU...")
+
+    for filename in files:
+        path = os.path.join(audio_dir, filename)
+        segments, info = model.transcribe(path, beam_size=5, language="ro")
+        text = " ".join([s.text for s in segments]).strip()
         
-        audio_files = [f for f in os.listdir(cale_folder) if f.endswith(".wav")]
-        audio_files.sort()
+        # Păstrăm calea audio_filepath relativă la rădăcina proiectului
+        manifest_entries.append({
+            "audio_filepath": f"src/data/processed/v2/{filename}",
+            "duration": round(info.duration, 2),
+            "text": text
+        })
+        print(f"✅ Procesat: {filename}")
 
-        if not audio_files:
-            continue
+    # 3. Salvare Manifest în folderul specificat
+    output_path = os.path.join(manifest_output_dir, manifest_filename)
+    with open(output_path, "w", encoding="utf-8") as f:
+        for entry in manifest_entries:
+            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
-        # --- VERIFICARE PROGRES EXISTENT ---
-        procesate = set()
-        if os.path.exists(cale_manifest):
-            with open(cale_manifest, "r", encoding="utf-8") as f:
-                for line in f:
-                    try:
-                        data = json.loads(line)
-                        filename = os.path.basename(data["audio_filepath"])
-                        procesate.add(filename)
-                    except:
-                        continue
-            print(f"🔄 Progres găsit pentru [{folder}]. Sar peste {len(procesate)} segmente.")
-
-        print(f"\n🎙️ Procesez folderul [{folder}] ({len(audio_files)} segmente total)...")
-
-        with open(cale_manifest, "a", encoding="utf-8") as f_out:
-            for i, file_name in enumerate(audio_files):
-                if file_name in procesate:
-                    continue
-
-                audio_path = os.path.join(cale_folder, file_name)
-                
-                try:
-                    # 1. Obținem durata
-                    duration = librosa.get_duration(path=audio_path)
-                    
-                    # 2. Transcriere cu Faster-Whisper
-                    # beam_size=5 este un echilibru bun între viteză și acuratețe
-                    segments, info = model.transcribe(audio_path, language="ro", beam_size=5)
-                    
-                    # Faster-Whisper returnează un generator de segmente
-                    text_transcris = " ".join([s.text for s in segments]).strip().lower()
-                    
-                    # 3. Creăm intrarea
-                    entry = {
-                        "audio_filepath": os.path.abspath(audio_path),
-                        "duration": round(duration, 2),
-                        "text": text_transcris
-                    }
-                    
-                    # 4. Salvare incrementală
-                    f_out.write(json.dumps(entry, ensure_ascii=False) + "\n")
-                    f_out.flush()
-                    
-                    print(f"   [{i+1}/{len(audio_files)}] {file_name} -> OK")
-                    
-                except Exception as e:
-                    print(f"   ❌ Eroare la segmentul {file_name}: {e}")
-
-        print(f"✅ Manifest actualizat: {cale_manifest}")
-
-if __name__ == "__main__":
-    genereaza_manifeste_faster_cuda(ROOT_PROCESSED)
+    print(f"\n✨ Manifest salvat cu succes în: {output_path}")
