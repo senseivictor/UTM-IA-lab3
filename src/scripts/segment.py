@@ -1,28 +1,28 @@
 import os
+import sys
 from pydub import AudioSegment
 from pydub.silence import split_on_silence
 
 # --- CONFIGURARE BATCH ---
-FOLDER_INTRARE = "src/data/raw"      # Folderul unde pui toate fisierele de 13 min
-FOLDER_OUTPUT = "src/data/processed"    # Unde se vor salva segmentele
+FOLDER_INTRARE = "src/data/raw"      # Folderul cu fișierele brute (v1.mp3, v2.mp4, etc.)
+FOLDER_OUTPUT = "src/data/processed"    # Unde se vor salva folderele cu segmente
 EXTENSII_SUPORTATE = (".wav", ".mp3", ".mp4", ".m4a")
 
 # --- FUNCTIA 1: STANDARDIZARE ---
 def standardize_audio(input_path, temp_output_path):
-    """Converteste un singur fisier la 16kHz, Mono, 16-bit."""
+    """Convertește un singur fișier la 16kHz, Mono, 16-bit pentru compatibilitate ASR."""
     try:
         audio = AudioSegment.from_file(input_path)
         audio = audio.set_frame_rate(16000).set_channels(1).set_sample_width(2)
         audio.export(temp_output_path, format="wav")
         return True
     except Exception as e:
-        print(f"      [EROARE] Converstie esuata pentru {input_path}: {e}")
+        print(f"      [EROARE] Conversie eșuată pentru {input_path}: {e}")
         return False
 
 # --- FUNCTIA 2: SEGMENTARE ---
 def segment_audio(standardized_file_path, video_name, final_output_root):
-    """Taie fisierul standardizat in bucati mici si le salveaza intr-un folder dedicat."""
-    # Cream un subfolder pentru fiecare video in parte
+    """Taie fișierul în bucăți între 2s și 15s bazat pe liniște."""
     video_output_folder = os.path.join(final_output_root, video_name)
     if not os.path.exists(video_output_folder):
         os.makedirs(video_output_folder)
@@ -30,7 +30,8 @@ def segment_audio(standardized_file_path, video_name, final_output_root):
     try:
         audio = AudioSegment.from_wav(standardized_file_path)
         
-        # Detectam pauzele de minim 700ms
+        # Detectăm pauzele de minim 700ms. 
+        # silence_thresh: tot ce e sub -14dB față de medie e considerat liniște.
         chunks = split_on_silence(
             audio, 
             min_silence_len=700, 
@@ -39,30 +40,47 @@ def segment_audio(standardized_file_path, video_name, final_output_root):
         )
 
         count = 0
-        for i, chunk in enumerate(chunks):
-            if len(chunk) > 2000: # Pastram doar segmentele peste 2 secunde
-                nume_segment = f"{video_name}_seg_{i:03d}.wav"
+        skipped_long = 0
+        skipped_short = 0
+
+        for chunk in chunks:
+            durata_ms = len(chunk)
+            
+            # FILTRU CRITIC: între 2 secunde și 15 secunde
+            if 2000 <= durata_ms <= 15000:
+                nume_segment = f"{video_name}_seg_{count:03d}.wav"
                 cale_finala = os.path.join(video_output_folder, nume_segment)
                 chunk.export(cale_finala, format="wav")
                 count += 1
+            elif durata_ms > 15000:
+                skipped_long += 1
+            else:
+                skipped_short += 1
+
+        # Afișăm un scurt raport pentru fișierul curent
+        if skipped_long > 0:
+            print(f"      [!] Atenție: {skipped_long} segmente ignorate (peste 15s).")
+        if skipped_short > 0:
+            print(f"      [i] Info: {skipped_short} segmente ignorate (sub 2s).")
+            
         return count
     except Exception as e:
-        print(f"      [EROARE] Segmentare esuata pentru {video_name}: {e}")
+        print(f"      [EROARE] Segmentare eșuată pentru {video_name}: {e}")
         return 0
 
 # --- EXECUTIE BATCH ---
 if __name__ == "__main__":
-    if not os.path.exists(FOLDER_INTRARE):
-        os.makedirs(FOLDER_INTRARE)
-        print(f"⚠️ Folderul '{FOLDER_INTRARE}' a fost creat. Pune fisierele audio acolo si ruleaza din nou.")
-    
-    # Lista de fisiere din folderul de intrare
+    # Creăm folderele dacă nu există
+    for d in [FOLDER_INTRARE, FOLDER_OUTPUT]:
+        if not os.path.exists(d):
+            os.makedirs(d)
+
     fisiere = [f for f in os.listdir(FOLDER_INTRARE) if f.lower().endswith(EXTENSII_SUPORTATE)]
     
     if not fisiere:
-        print("Empty batch. Nu am gasit fisiere audio/video in folderul de intrare.")
+        print(f"--- Batch gol. Pune fișierele audio/video în '{FOLDER_INTRARE}' ---")
     else:
-        print(f"🚀 Incep procesarea a {len(fisiere)} fisiere...\n")
+        print(f"🚀 Încep procesarea a {len(fisiere)} fișiere...\n")
         
         for fisier in fisiere:
             cale_completa = os.path.join(FOLDER_INTRARE, fisier)
@@ -71,15 +89,17 @@ if __name__ == "__main__":
             
             print(f"📦 Procesez: {fisier}")
             
-            # Pas 1: Standardizam
+            # 1. Standardizare (16kHz, Mono)
             if standardize_audio(cale_completa, fisier_temp):
-                # Pas 2: Segmentam
-                nr_segmente = segment_audio(fisier_temp, nume_fara_extensie, FOLDER_OUTPUT)
-                print(f"   ✅ Finalizat: {nr_segmente} segmente generate.")
                 
-                # Stergem fisierul temporar
+                # 2. Segmentare (Filtru 2s - 15s)
+                nr_segmente = segment_audio(fisier_temp, nume_fara_extensie, FOLDER_OUTPUT)
+                print(f"   ✅ Finalizat: {nr_segmente} segmente salvate în '{nume_fara_extensie}/'")
+                
+                # 3. Curățenie (ștergem fișierul temporar de 16kHz)
                 if os.path.exists(fisier_temp):
                     os.remove(fisier_temp)
-            print("-" * 30)
+            
+            print("-" * 40)
 
-        print(f"\n✨ Toate fisierele au fost procesate! Verifica folderul '{FOLDER_OUTPUT}'.")
+        print(f"\n✨ Gata! Datele sunt pregătite în '{FOLDER_OUTPUT}'.")
