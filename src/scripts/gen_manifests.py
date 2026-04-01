@@ -32,7 +32,7 @@ def genereaza_manifeste_faster_cuda(root_dir):
 
     for folder in subfoldere:
         cale_folder = os.path.join(root_dir, folder)
-        cale_manifest = os.path.join(root_dir, f"{folder}_manifest.json")
+        cale_manifest = os.path.join(root_dir, f"{folder}_manifest.jsonl")
         
         audio_files = [f for f in os.listdir(cale_folder) if f.endswith(".wav")]
         audio_files.sort()
