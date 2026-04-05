@@ -1,0 +1,132 @@
+{
+  "model": "large-v3",
+  "device": "cpu",
+  "compute_type": "int8",
+  "metrics": {
+    "wer": 1.92,
+    "cer": 0.45,
+    "avg_inference_time_per_segment": 20.67
+  },
+  "predictions": [
+    {
+      "audio": "src/data/processed/v1/v1_seg_002.wav",
+      "duration": 8.94,
+      "ground_truth": "Vom avea o lecție mai deosebită decât cele pe care le-am avut până acum.  E pentru că vom învăța elemente de geometrie.",
+      "prediction": "Vom avea o lecție mai deosebită decât cele pe care le-am avut până acum.  E pentru că vom învăța elemente de geometrie."
+    },
+    {
+      "audio": "src/data/processed/v2/v2_seg_042.wav",
+      "duration": 4.38,
+      "ground_truth": "123 mulțit cu 4 egal...",
+      "prediction": "123 mulțit cu 4 egal..."
+    },
+    {
+      "audio": "src/data/processed/v2/v2_seg_013.wav",
+      "duration": 5.08,
+      "ground_truth": "Pentru început, să calculăm cât reprezintă două pălării galbene.",
+      "prediction": "Pentru început, să calculăm cât reprezintă două pălării galbene."
+    },
+    {
+      "audio": "src/data/processed/v1/v1_seg_046.wav",
+      "duration": 2.73,
+      "ground_truth": "Corect! 80 centimetri.",
+      "prediction": "Corect! 80 centimetri."
+    },
+    {
+      "audio": "src/data/processed/v1/v1_seg_144.wav",
+      "duration": 2.05,
+      "ground_truth": "4 ori 3",
+      "prediction": "4 ori 3"
+    },
+    {
+      "audio": "src/data/processed/v1/v1_seg_122.wav",
+      "duration": 2.13,
+      "ground_truth": "Perimetrul pătratului.",
+      "prediction": "Perimetrul pătratului."
+    },
+    {
+      "audio": "src/data/processed/v1/v1_seg_106.wav",
+      "duration": 2.42,
+      "ground_truth": "Nu uitați să scrieți răspunsul!",
+      "prediction": "Nu uitați să scrieți răspunsul!"
+    },
+    {
+      "audio": "src/data/processed/v2/v2_seg_062.wav",
+      "duration": 5.76,
+      "ground_truth": "0. Deci rezultatul  exercițiului nostru  egal cu 0.",
+      "prediction": "0. Deci rezultatul  exercițiului nostru  egal cu 0."
+    },
+    {
+      "audio": "src/data/processed/v2/v2_seg_078.wav",
+      "duration": 7.24,
+      "ground_truth": "Adevărat, o lună poate avea cel mult 31 de zile, deci...",
+      "prediction": "Adevărat, o lună poate avea cel mult 31 de zile.  Deci..."
+    },
+    {
+      "audio": "src/data/processed/v1/v1_seg_043.wav",
+      "duration": 2.46,
+      "ground_truth": "ori 33 km",
+      "prediction": "ori 33 km."
+    },
+    {
+      "audio": "src/data/processed/v1/v1_seg_020.wav",
+      "duration": 4.78,
+      "ground_truth": "Perimetrul pătratului egal cu 4 ori 3 centimetri.",
+      "prediction": "Perimetrul pătratului egal cu 4 ori 3 centimetri."
+    },
+    {
+      "audio": "src/data/processed/v1/v1_seg_141.wav",
+      "duration": 4.45,
+      "ground_truth": "Am construit și eu un pătrat cu latura de 3 cm.",
+      "prediction": "Am construit și eu un pătrat cu latura de 3 cm."
+    },
+    {
+      "audio": "src/data/processed/v1/v1_seg_045.wav",
+      "duration": 5.82,
+      "ground_truth": "Perimetrul pătratului cu latura de 20 cm este egală cu",
+      "prediction": "Perimetrul pătratului cu latura de 20 cm este egală cu"
+    },
+    {
+      "audio": "src/data/processed/v1/v1_seg_028.wav",
+      "duration": 3.51,
+      "ground_truth": "Perimetrul pătratului 4 ori a.",
+      "prediction": "Perimetrul pătratului 4 ori a."
+    },
+    {
+      "audio": "src/data/processed/v1/v1_seg_090.wav",
+      "duration": 2.26,
+      "ground_truth": "și 42 m.",
+      "prediction": "și 42 m."
+    },
+    {
+      "audio": "src/data/processed/v1/v1_seg_010.wav",
+      "duration": 4.4,
+      "ground_truth": "Toate laturile pătratului au unghii egale.",
+      "prediction": "Toate laturile pătratului au unghii egale."
+    },
+    {
+      "audio": "src/data/processed/v2/v2_seg_029.wav",
+      "duration": 11.16,
+      "ground_truth": "Obținând 56. La rezultatul parțial îl înmulțim cu 100. Deci vom obține 5600.",
+      "prediction": "Obținând 56. La rezultatul parțial îl înmulțim cu 100. Deci vom obține 5600."
+    },
+    {
+      "audio": "src/data/processed/v2/v2_seg_045.wav",
+      "duration": 2.54,
+      "ground_truth": "4920",
+      "prediction": "4920"
+    },
+    {
+      "audio": "src/data/processed/v2/v2_seg_015.wav",
+      "duration": 10.69,
+      "ground_truth": "Ai observat că scăzătorul cuprinde două pălării maro, ce au valoarea 2, dar sub o pălărie maro. Ce număr se ascunde?",
+      "prediction": "Ai observat că scăzătorul cuprinde două pălării maro, ce au valoarea 2, dar sub o pălărie maro. Ce număr se ascunde?"
+    },
+    {
+      "audio": "src/data/processed/v1/v1_seg_097.wav",
+      "duration": 3.83,
+      "ground_truth": "Lungimea dantelei este egală cu perimetrul pătratului.",
+      "prediction": "Lungimea dantelei este egală cu perimetrul pătratului."
+    }
+  ]
+}

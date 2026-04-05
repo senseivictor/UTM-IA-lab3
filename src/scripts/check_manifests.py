@@ -1,12 +1,25 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
 import json
 import os
+import sys
+
+# Fix encoding pentru Windows
+if sys.platform == 'win32':
+    import codecs
+    sys.stdout = codecs.getwriter('utf-8')(sys.stdout.buffer, 'strict')
+    sys.stderr = codecs.getwriter('utf-8')(sys.stderr.buffer, 'strict')
+
+# Găsește rădăcina proiectului
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.dirname(os.path.dirname(SCRIPT_DIR))  # Urcă 2 niveluri
 
 # --- CONFIGURARE ---
-# Lista cu manifestele pe care vrei să le verifici
+# Lista cu manifestele pe care vrei să le verifici (căi absolute)
 MANIFESTE_DE_VERIFICAT = [
-    "src/data/manifests/train_manifest.jsonl",
-    "src/data/manifests/val_manifest.jsonl",
-    "src/data/manifests/test_manifest.jsonl"
+    os.path.join(PROJECT_ROOT, "src", "data", "manifests", "train_manifest.jsonl"),
+    os.path.join(PROJECT_ROOT, "src", "data", "manifests", "val_manifest.jsonl"),
+    os.path.join(PROJECT_ROOT, "src", "data", "manifests", "test_manifest.jsonl")
 ]
 
 def verifica_existenta_fisierelor(manifest_path):
@@ -25,9 +38,15 @@ def verifica_existenta_fisierelor(manifest_path):
             try:
                 data = json.loads(line)
                 filepath = data.get("audio_filepath")
-                
+
+                # Construiește calea absolută (manifestele au căi relative)
+                if not os.path.isabs(filepath):
+                    filepath_abs = os.path.join(PROJECT_ROOT, filepath)
+                else:
+                    filepath_abs = filepath
+
                 # Verificăm dacă fișierul există pe disc
-                if not os.path.exists(filepath):
+                if not os.path.exists(filepath_abs):
                     print(f"   ⚠️ [LIPSEȘTE] Linia {i}: {filepath}")
                     missing_count += 1
             except json.JSONDecodeError:

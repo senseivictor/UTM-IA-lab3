@@ -1,2 +1,57 @@
-pydub
-librosa
+# ========================================
+# DEPENDINȚE PERSOANA 1 + 2 (Preprocesare)
+# ========================================
+pydub>=0.25.1          # Audio processing
+librosa>=0.10.0        # Audio analysis (opțional)
+
+# ========================================
+# DEPENDINȚE PERSOANA 2 (Transcriere + Validare)
+# ========================================
+faster-whisper>=0.9.0  # Whisper optimizat pentru inferență
+# SAU alternative:
+# openai-whisper       # Whisper original (mai lent)
+
+# ========================================
+# DEPENDINȚE PERSOANA 3 (Model ML + Evaluare)
+# ========================================
+
+# === BASELINE (OBLIGATORIU pentru toți) ===
+faster-whisper>=0.9.0  # Deja listat mai sus
+jiwer>=3.0.0          # Calculare WER/CER
+pandas>=2.0.0         # Analiză date
+matplotlib>=3.7.0     # Vizualizări
+requests>=2.31.0      # Pentru API calls (RobinASR)
+
+# === FINE-TUNING (OPȚIONAL - doar cu GPU) ===
+# Decomentează DOAR dacă vrei să faci fine-tuning cu NeMo:
+
+# torch>=2.0.0          # PyTorch (instalare specială pentru CUDA)
+# pytorch-lightning>=2.0.0
+# nemo_toolkit[asr]>=1.20.0
+# omegaconf>=2.3.0
+
+# NOTĂ: Pentru PyTorch cu CUDA, folosește:
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+
+# ========================================
+# DEPENDINȚE COMUNE (Utilitare)
+# ========================================
+tqdm>=4.65.0          # Progress bars
+numpy>=1.24.0         # Operații numerice
+scipy>=1.10.0         # Procesare semnal (opțional)
+
+# ========================================
+# INSTRUCȚIUNI INSTALARE
+# ========================================
+#
+# TOȚI (Persoana 1, 2, 3):
+#   pip install pydub faster-whisper jiwer pandas matplotlib
+#
+# PERSOANA 3 - Doar baseline (RECOMANDAT):
+#   pip install faster-whisper jiwer pandas matplotlib
+#
+# PERSOANA 3 - Cu fine-tuning (OPȚIONAL, necesită GPU):
+#   pip install torch --index-url https://download.pytorch.org/whl/cu121
+#   pip install nemo_toolkit[asr] pytorch-lightning
+#
+# ========================================
