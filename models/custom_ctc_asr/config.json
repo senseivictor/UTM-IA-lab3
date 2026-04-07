@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-04-07T21:31:43",
+  "project_root": "D:\\PycharmProf\\UTM-IA-lab3",
+  "manifests": {
+    "train": "D:\\PycharmProf\\UTM-IA-lab3\\src\\data\\manifests\\train_manifest.jsonl",
+    "extra_train": [],
+    "val": "D:\\PycharmProf\\UTM-IA-lab3\\src\\data\\manifests\\val_manifest.jsonl",
+    "test": "D:\\PycharmProf\\UTM-IA-lab3\\src\\data\\manifests\\test_manifest.jsonl"
+  },
+  "features": {
+    "sample_rate": 16000,
+    "n_fft": 400,
+    "hop_length": 160,
+    "win_length": 400,
+    "n_mels": 40
+  },
+  "model": {
+    "hidden_size": 64,
+    "num_layers": 3,
+    "vocab_size": 40
+  },
+  "training": {
+    "batch_size": 1,
+    "grad_accum_steps": 1,
+    "max_epochs": 12,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.0001,
+    "gradient_clip": 1.0,
+    "early_stopping_patience": 5,
+    "num_workers": 0,
+    "mixed_precision": false,
+    "seed": 42,
+    "resume_from": "D:\\PycharmProf\\UTM-IA-lab3\\models\\custom_ctc_asr",
+    "disable_augment": true,
+    "blank_bias": -2.0,
+    "smoke_test": false
+  }
+}
