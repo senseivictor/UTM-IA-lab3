@@ -1,0 +1,110 @@
+{
+  "checkpoint": "D:\\PycharmProf\\UTM-IA-lab3\\models\\custom_ctc_asr\\best_model.pt",
+  "metrics": {
+    "loss": 3.3215433756510415,
+    "wer": 85.98726114649682,
+    "cer": 40.588235294117645
+  },
+  "predictions": [
+    {
+      "audio_path": "D:\\PycharmProf\\UTM-IA-lab3\\src\\data\\processed\\v1\\v1_seg_002.wav",
+      "reference": "vom avea o lecție mai deosebită decât cele pe care le am avut până acum e pentru că vom învăța elemente de geometrie",
+      "prediction": "vomarenopie ți mai deoăse ditntdeccide de crinma poăt nlă cum e pentrul căa omnlăția e m de de cemetri"
+    },
+    {
+      "audio_path": "D:\\PycharmProf\\UTM-IA-lab3\\src\\data\\processed\\v2\\v2_seg_042.wav",
+      "reference": "123 mulțit cu 4 egal",
+      "prediction": "1ă 2 tmuluțiti cuaecarl"
+    },
+    {
+      "audio_path": "D:\\PycharmProf\\UTM-IA-lab3\\src\\data\\processed\\v2\\v2_seg_013.wav",
+      "reference": "pentru început să calculăm cât reprezintă două pălării galbene",
+      "prediction": "pendu e ăsă calculă m cătelezindă olărica pie"
+    },
+    {
+      "audio_path": "D:\\PycharmProf\\UTM-IA-lab3\\src\\data\\processed\\v1\\v1_seg_046.wav",
+      "reference": "corect 80 centimetri",
+      "prediction": "core8enctimetri"
+    },
+    {
+      "audio_path": "D:\\PycharmProf\\UTM-IA-lab3\\src\\data\\processed\\v1\\v1_seg_144.wav",
+      "reference": "4 ori 3",
+      "prediction": "4orri"
+    },
+    {
+      "audio_path": "D:\\PycharmProf\\UTM-IA-lab3\\src\\data\\processed\\v1\\v1_seg_122.wav",
+      "reference": "perimetrul pătratului",
+      "prediction": "perimetrul pătratul"
+    },
+    {
+      "audio_path": "D:\\PycharmProf\\UTM-IA-lab3\\src\\data\\processed\\v1\\v1_seg_106.wav",
+      "reference": "nu uitați să scrieți răspunsul",
+      "prediction": "uetrați stricescunstul"
+    },
+    {
+      "audio_path": "D:\\PycharmProf\\UTM-IA-lab3\\src\\data\\processed\\v2\\v2_seg_062.wav",
+      "reference": "0 deci rezultatul exercițiului nostru egal cu 0",
+      "prediction": "sel de ceuta eecițim oinu egal cu"
+    },
+    {
+      "audio_path": "D:\\PycharmProf\\UTM-IA-lab3\\src\\data\\processed\\v2\\v2_seg_078.wav",
+      "reference": "adevărat o lună poate avea cel mult 31 de zile deci",
+      "prediction": "are băra ol uoate aceae u3 1nma d0e deși"
+    },
+    {
+      "audio_path": "D:\\PycharmProf\\UTM-IA-lab3\\src\\data\\processed\\v1\\v1_seg_043.wav",
+      "reference": "ori 33 km",
+      "prediction": "orm"
+    },
+    {
+      "audio_path": "D:\\PycharmProf\\UTM-IA-lab3\\src\\data\\processed\\v1\\v1_seg_020.wav",
+      "reference": "perimetrul pătratului egal cu 4 ori 3 centimetri",
+      "prediction": "perimietrul pătratul degal 4 r nctmetri"
+    },
+    {
+      "audio_path": "D:\\PycharmProf\\UTM-IA-lab3\\src\\data\\processed\\v1\\v1_seg_141.wav",
+      "reference": "am construit și eu un pătrat cu latura de 3 cm",
+      "prediction": "îm cotrșiea um pătrat ulatra de cm"
+    },
+    {
+      "audio_path": "D:\\PycharmProf\\UTM-IA-lab3\\src\\data\\processed\\v1\\v1_seg_045.wav",
+      "reference": "perimetrul pătratului cu latura de 20 cm este egală cu",
+      "prediction": "perimetrul pătratului cu atura de 2 centm este egal cu"
+    },
+    {
+      "audio_path": "D:\\PycharmProf\\UTM-IA-lab3\\src\\data\\processed\\v1\\v1_seg_028.wav",
+      "reference": "perimetrul pătratului 4 ori a",
+      "prediction": "perimetrul pătratui 4 ori 4"
+    },
+    {
+      "audio_path": "D:\\PycharmProf\\UTM-IA-lab3\\src\\data\\processed\\v1\\v1_seg_090.wav",
+      "reference": "și 42 m",
+      "prediction": "4ri petri"
+    },
+    {
+      "audio_path": "D:\\PycharmProf\\UTM-IA-lab3\\src\\data\\processed\\v1\\v1_seg_010.wav",
+      "reference": "toate laturile pătratului au unghii egale",
+      "prediction": "clate aturile pătratului aloungi etărae"
+    },
+    {
+      "audio_path": "D:\\PycharmProf\\UTM-IA-lab3\\src\\data\\processed\\v2\\v2_seg_029.wav",
+      "reference": "obținând 56 la rezultatul parțial îl înmulțim cu 100 deci vom obține 5600",
+      "prediction": "oăm e060mare suă papu ațial nulți udă dși omopți m 600"
+    },
+    {
+      "audio_path": "D:\\PycharmProf\\UTM-IA-lab3\\src\\data\\processed\\v2\\v2_seg_045.wav",
+      "reference": "4920",
+      "prediction": "aombinu"
+    },
+    {
+      "audio_path": "D:\\PycharmProf\\UTM-IA-lab3\\src\\data\\processed\\v2\\v2_seg_015.wav",
+      "reference": "ai observat că scăzătorul cuprinde două pălării maro ce au valoarea 2 dar sub o pălărie maro ce număr se ascunde",
+      "prediction": "aosă oaăsăă orl copime ooărimalo e aoa maia dora0 o păiiaa șe ma se ascoue"
+    },
+    {
+      "audio_path": "D:\\PycharmProf\\UTM-IA-lab3\\src\\data\\processed\\v1\\v1_seg_097.wav",
+      "reference": "lungimea dantelei este egală cu perimetrul pătratului",
+      "prediction": "lungimeadante leste egal perimrietrui pătratului"
+    }
+  ]
+}
