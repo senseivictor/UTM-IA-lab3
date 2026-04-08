@@ -1,3 +1,4 @@
 .conda
 *.egg-info
 src/data/raw/*.wav
+__pycache__/
